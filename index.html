@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TraceVault — YugabyteDB Meko Multi-Agent Collective Memory & Decision Trace Console</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">TV</div>
+        <div>
+          <h1>TraceVault <span class="badge badge-violet" style="vertical-align:middle;margin-left:6px;">ContextCon · Meko</span></h1>
+          <div class="brand-sub">Never Solve It Twice · 2-Minute Auditable Decision Tracing · Meko + YSQL/Postgres Context Engine</div>
+        </div>
+      </div>
+      <div class="topbar-controls">
+        <span id="env-badge" class="env-pill">Loading Meko snapshot…</span>
+        <div class="mode-toggle" role="group" aria-label="Console Mode">
+          <button id="btn-mode-snapshot" class="mode-btn active" type="button">
+            <span class="dot dot-violet"></span> Snapshot Mode
+          </button>
+          <button id="btn-mode-live" class="mode-btn" type="button">
+            <span class="dot dot-green"></span> Live Meko Mode
+          </button>
+        </div>
+        <button id="btn-rerun-live" class="btn btn-primary btn-sm" style="display:none;" type="button">Re-Run Live A→B</button>
+      </div>
+    </header>
+
+    <!-- KPI Strip -->
+    <section id="kpi-strip" class="kpi-grid"></section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="overview">1. Never Solve It Twice (Stage A → B)</button>
+      <button class="tab-btn" data-tab="trace">2. 2-Minute Decision Trace Auditor</button>
+      <button class="tab-btn" data-tab="memory">3. Semantic Memory Map & Context Gaps</button>
+      <button class="tab-btn" data-tab="benchmark">4. Token Efficiency Benchmark</button>
+      <button class="tab-btn" data-tab="sandbox">5. Interactive Search, Datapacks & YSQL</button>
+    </nav>
+
+    <!-- TAB 1: Overview & Stage A -> B Replay -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="replay-bar">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button id="btn-replay-play" class="btn btn-primary btn-sm" type="button">▶ Play Stage A → B Replay</button>
+          <button id="btn-replay-prev" class="btn btn-sm" type="button">◀ Prev</button>
+          <button id="btn-replay-next" class="btn btn-sm" type="button">Next ▶</button>
+          <span id="replay-status" class="mono" style="font-size:12px;color:var(--text-muted);">Step 1 / 8</span>
+        </div>
+        <div id="replay-pills" class="replay-steps"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Cross-Agent Collective Memory Lineage</div>
+            <div class="card-subtitle">One agent's verified learning in us-east-1 becomes every agent's instant advantage in eu-west-1</div>
+          </div>
+          <span class="badge badge-emerald" id="mttr-badge">MTTR: 420s → 55s (-86.9%)</span>
+        </div>
+        <svg id="lineage-svg" class="lineage-svg" viewBox="0 0 1100 155" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Stage A — Cold-Start Discovery & Promotion</div>
+              <div class="card-subtitle" id="stage-a-sub">INC-2026-4091 · checkout-ledger · us-east-1</div>
+            </div>
+            <span class="badge badge-amber">Cold Start · 1 Gap Taught</span>
+          </div>
+          <div id="stage-a-steps"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Stage B — Cross-Agent Zero-Repeat Resolution</div>
+              <div class="card-subtitle" id="stage-b-sub">INC-2026-4108 · billing-settlement · eu-west-1</div>
+            </div>
+            <span class="badge badge-emerald">Fresh Session · Instant Hit</span>
+          </div>
+          <div id="stage-b-steps"></div>
+        </div>
+      </div>
+
+      <div id="replay-spotlight" class="card"></div>
+    </section>
+
+    <!-- TAB 2: 2-Minute Decision Trace Auditor -->
+    <section id="tab-trace" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">2-Minute Auditable Decision Trace ("Show Your Work")</div>
+            <div class="card-subtitle">Inspect every agent turn: Meko hybrid retrieval hits, rerank scores, rejected noise, Context Gaps, Postgres SQL joins, and SOC2 controls</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button id="btn-trace-a" class="btn btn-primary btn-sm" type="button">Stage A (INC-2026-4091)</button>
+            <button id="btn-trace-b" class="btn btn-sm" type="button">Stage B (INC-2026-4108)</button>
+            <button id="btn-trace-expand" class="btn btn-sm" type="button">Expand All</button>
+          </div>
+        </div>
+        <div id="trace-compliance-bar" style="margin-bottom:14px;"></div>
+        <div id="trace-accordion"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Semantic Memory Constellation & Context Gaps -->
+    <section id="tab-memory" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Meko Semantic Memory Constellation (Real PCA Map)</div>
+              <div class="card-subtitle">Live 2D/3D projection from <span class="mono">GET /api/v1/datapacks/:id/memory-map</span> with cosine similarity edges</div>
+            </div>
+            <span id="map-count-badge" class="badge badge-violet">0 nodes</span>
+          </div>
+          <svg id="memory-map-svg" class="map-canvas" viewBox="0 0 600 360"></svg>
+          <div class="map-legend">
+            <span><span class="dot dot-violet"></span> Collective Memory (Promoted to KB)</span>
+            <span><span class="dot dot-green"></span> Active Learning</span>
+            <span><span class="dot" style="background:var(--cyan);"></span> Query Vector</span>
+          </div>
+          <div id="memory-node-detail" class="code-box" style="margin-top:12px;">Click any node on the constellation to inspect its provenance, state, and cosine similarity.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Meko Native Context Gaps & Self-Learning Loop</div>
+              <div class="card-subtitle">Poor searches (<span class="mono">empty</span> / <span class="mono">weak &lt; 0.75</span>) automatically captured via <span class="mono">/questions</span> and closed via <span class="mono">/questions/teach</span></div>
+            </div>
+            <span id="gaps-badge" class="badge badge-emerald">0 Open · 1 Taught</span>
+          </div>
+          <div id="gaps-list"></div>
+          <div id="live-teach-box" style="display:none;margin-top:14px;border-top:1px solid var(--border);padding-top:12px;">
+            <div style="font-size:12px;font-weight:600;margin-bottom:8px;">Teach a Context Gap (Live Meko API)</div>
+            <div class="input-row">
+              <input id="teach-key" class="text-input" placeholder="Gap key (from list above)" />
+            </div>
+            <div class="input-row">
+              <input id="teach-text" class="text-input" placeholder="Verified operational answer to store permanently in Meko…" />
+              <button id="btn-teach-submit" class="btn btn-primary" type="button">Teach Meko</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Promoted Collective Memories & Active Learnings</div>
+            <div class="card-subtitle">Verified memories promoted via <span class="mono">memory_promote</span> are atomically indexed into Meko's hybrid Knowledge Base</div>
+          </div>
+        </div>
+        <div id="memories-table-wrap" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Token Efficiency Benchmark -->
+    <section id="tab-benchmark" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Full Context Stuffing vs Meko Engineered Context</div>
+              <div class="card-subtitle">Measured with exact <span class="mono">cl100k_base</span> BPE tokenizer over 12 live multi-category SRE queries</div>
+            </div>
+            <span id="bench-compression-badge" class="badge badge-emerald">29.2x Compression</span>
+          </div>
+          <div id="bench-bars"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Quality, Interception & Local Latency Telemetry</div>
+              <div class="card-subtitle">Real local ONNX embedder + cross-encoder reranker (zero cloud API dependency)</div>
+            </div>
+          </div>
+          <div id="bench-quality-grid" class="grid-2" style="gap:10px;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Per-Query Reproducible Benchmark Matrix (12 Live Queries)</div>
+            <div class="card-subtitle">Filter by category to audit KB retrieval, Stage A→B shared memory transfer, pre-vector metadata filters, and gap detection</div>
+          </div>
+          <div id="bench-filter-btns" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+        </div>
+        <div id="bench-table-wrap" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: Interactive Search, Datapacks & Postgres Fusion -->
+    <section id="tab-sandbox" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Interactive Context Search Sandbox</div>
+            <div class="card-subtitle" id="sandbox-mode-hint">Snapshot Mode: searches embedded real Meko run data. Switch to Live Mode to query local Meko /mcp in real time.</div>
+          </div>
+          <span id="sandbox-latency-badge" class="badge badge-cyan">Ready</span>
+        </div>
+        <div class="preset-row">
+          <button class="btn btn-sm preset-q" data-q="SQLSTATE 26000 prepared statement stmtcache does not exist PgBouncer transaction pool">SQLSTATE 26000 Variant</button>
+          <button class="btn btn-sm preset-q" data-q="Envoy 503 retry amplification storm 5xx reset retry_budget">Envoy 503 Retry Storm</button>
+          <button class="btn btn-sm preset-q" data-q="YugabyteDB HLC clock skew 500ms SQLSTATE 40001 chrony">YSQL HLC Clock Skew</button>
+          <button class="btn btn-sm preset-q" data-q="ClickHouse MergeTree ZooKeeper split-brain recovery">Undocumented Gap Test</button>
+        </div>
+        <div class="input-row">
+          <input id="sandbox-query" class="text-input" placeholder="Ask any SRE incident or architecture question…" />
+          <input id="sandbox-filters" class="text-input" style="max-width:300px;font-family:var(--mono);font-size:12px;" placeholder='Optional filters JSON e.g. {"verified":true}' />
+          <button id="btn-sandbox-search" class="btn btn-primary" type="button">Search Context</button>
+        </div>
+        <div id="sandbox-results"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Governed Meko Datapacks & SHA-256 Artifacts</div>
+              <div class="card-subtitle">Project <span class="mono">TraceVault-SRE</span> · Content-addressed patches, runbooks & signed audit traces</div>
+            </div>
+          </div>
+          <div id="datapacks-artifacts-panel"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">PostgreSQL 16 / YSQL Structured Data Fusion</div>
+              <div class="card-subtitle">Live relational incidents, deployments, telemetry & audit verdicts cross-linked to Meko IDs</div>
+            </div>
+          </div>
+          <div id="postgres-panel"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      TraceVault · Built for ContextCon: Remember Everything (YugabyteDB Meko) · 100% Real Local Meko + PostgreSQL 16 Measurements · Static Snapshot & Live Dual Mode
+    </footer>
+  </div>
+
+  <!-- Optional inline snapshot for file:// & GitHub Pages zero-server compatibility -->
+  <script src="trace-snapshot.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
