@@ -1,0 +1,476 @@
+{
+  "generated_at": "2026-12-23T01:56:52.457Z",
+  "datapack_id": "ce47b23c-3068-426d-9e92-fdbe6a05e42b",
+  "meko_version": "1.20261215.0",
+  "embedder": "Xenova/all-MiniLM-L6-v2@751bff37182d3f1213fa05d7196b954e230abad9:q8",
+  "reranker": "Xenova/ms-marco-MiniLM-L-6-v2@a09144355adeed5f58c8ed011d209bf8ee5a1fec:q8",
+  "tokenizer": "cl100k_base (gpt-tokenizer, exact BPE)",
+  "corpus_scale": {
+    "primary_documents": 28,
+    "primary_corpus_tokens_cl100k": 27973,
+    "full_context_baseline_per_turn_tokens": 28630
+  },
+  "summary": {
+    "total_queries": 12,
+    "baseline_tokens": 343560,
+    "engineered_tokens": 11710,
+    "tokens_saved": 331850,
+    "savings_pct": 96.59,
+    "compression_ratio": 29.34,
+    "baseline_cost_usd_at_3_per_1m": 1.03068,
+    "engineered_cost_usd_at_3_per_1m": 0.03513,
+    "avg_engineered_tokens_per_query": 976,
+    "expected_evidence_recall_pct": 100,
+    "mean_precision_at_k_pct": 70.4,
+    "duplicate_troubleshooting_interception_pct": 100,
+    "metadata_filter_purity_pct": 100,
+    "gap_detection_accuracy_pct": 100,
+    "latency_p50_ms": 165.78,
+    "latency_p95_ms": 275.77,
+    "latency_mean_ms": 123.37
+  },
+  "meko_native_metrics": {
+    "context_efficiency": {
+      "saved_pct": 97,
+      "tokens_saved": 2392600,
+      "tokens_sent": 65400
+    },
+    "context_relevance": {
+      "high": 6,
+      "low": 42,
+      "mid": 49,
+      "relevant_pct": 57
+    },
+    "context_size": {
+      "tokens": 247368,
+      "knowledge": {
+        "count": 246,
+        "tokens": 246000
+      },
+      "memories": {
+        "count": 4,
+        "tokens": 800
+      },
+      "conversations": {
+        "count": 8,
+        "tokens": 568
+      }
+    },
+    "datapack_id": "ce47b23c-3068-426d-9e92-fdbe6a05e42b",
+    "datapack_name": "tracevault-prod-ops",
+    "days": 90,
+    "searches": 10,
+    "used_default": false
+  },
+  "meko_step_timings": [
+    {
+      "calls": 10,
+      "p50_ms": 3,
+      "p95_ms": 14,
+      "step": "conversation_search"
+    },
+    {
+      "calls": 10,
+      "p50_ms": 196,
+      "p95_ms": 276,
+      "step": "knowledge_base_search"
+    },
+    {
+      "calls": 17,
+      "p50_ms": 9,
+      "p95_ms": 28,
+      "step": "memory_search"
+    }
+  ],
+  "cases": [
+    {
+      "id": "Q01",
+      "category": "kb_retrieval",
+      "description": "Mesh retry storm containment from RUNBOOK-019 / ADR-004",
+      "mode": "context_search",
+      "query": "Envoy 503 retry amplification storm 5xx reset clamp num_retries retry_budget",
+      "filters": null,
+      "latency_ms": 165.78,
+      "returned_items": 18,
+      "sources_breakdown": {
+        "promoted_collective_memory": 1,
+        "taught_gap_memory": 1,
+        "knowledge_base": 12,
+        "memory": 3,
+        "conversation": 1
+      },
+      "baseline_tokens_cl100k": 28630,
+      "engineered_tokens_cl100k": 2575,
+      "tokens_saved": 26055,
+      "savings_pct": 91.01,
+      "recall_hit": true,
+      "matched_terms": "3/3",
+      "precision_at_k": 0.7222,
+      "stage_a_memory_reused": null,
+      "filter_purity_100pct": null,
+      "gap_correctly_flagged": null,
+      "top_hit_preview": {
+        "source": "knowledge_base",
+        "score": 0.9993022316219401,
+        "snippet": "Document: RUNBOOK-019-envoy-503-retry-storm\nSection: RUNBOOK-019: Envoy & Istio 503 Retry Amplification Storm Response > Emergency Containme"
+      }
+    },
+    {
+      "id": "Q02",
+      "category": "kb_retrieval",
+      "description": "HLC clock skew postmortem lookup (POSTMORTEM-2026-11-05)",
+      "mode": "context_search",
+      "query": "YugabyteDB HLC clock skew 500ms restart read SQLSTATE 40001 chrony NTP",
+      "filters": null,
+      "latency_ms": 204.4,
+      "returned_items": 8,
+      "sources_breakdown": {
+        "promoted_collective_memory": 0,
+        "taught_gap_memory": 1,
+        "knowledge_base": 4,
+        "memory": 3,
+        "conversation": 0
+      },
+      "baseline_tokens_cl100k": 28630,
+      "engineered_tokens_cl100k": 942,
+      "tokens_saved": 27688,
+      "savings_pct": 96.71,
+      "recall_hit": true,
+      "matched_terms": "3/3",
+      "precision_at_k": 0.375,
+      "stage_a_memory_reused": null,
+      "filter_purity_100pct": null,
+      "gap_correctly_flagged": null,
+      "top_hit_preview": {
+        "source": "knowledge_base",
+        "score": 0.9989566547694355,
+        "snippet": "Document: POSTMORTEM-2026-11-05-billing-clock-skew\nSection: Postmortem: 2026-11-05 Billing Settlement HLC Clock Skew Read Restarts (SEV-1) >"
+      }
+    },
+    {
+      "id": "Q03",
+      "category": "kb_retrieval",
+      "description": "CoreDNS conntrack exhaustion runbook lookup (RUNBOOK-037)",
+      "mode": "context_search",
+      "query": "Kubernetes CoreDNS 5-second DNS timeout nf_conntrack_max ndots NodeLocal DNSCache",
+      "filters": null,
+      "latency_ms": 207.62,
+      "returned_items": 7,
+      "sources_breakdown": {
+        "promoted_collective_memory": 0,
+        "taught_gap_memory": 1,
+        "knowledge_base": 3,
+        "memory": 3,
+        "conversation": 0
+      },
+      "baseline_tokens_cl100k": 28630,
+      "engineered_tokens_cl100k": 797,
+      "tokens_saved": 27833,
+      "savings_pct": 97.22,
+      "recall_hit": true,
+      "matched_terms": "3/3",
+      "precision_at_k": 0.2857,
+      "stage_a_memory_reused": null,
+      "filter_purity_100pct": null,
+      "gap_correctly_flagged": null,
+      "top_hit_preview": {
+        "source": "knowledge_base",
+        "score": 0.9988943254060767,
+        "snippet": "Document: RUNBOOK-037-k8s-coredns-conntrack\nSection: RUNBOOK-037: Kubernetes CoreDNS Latency & Node Conntrack Exhaustion > Root Cause Indica"
+      }
+    },
+    {
+      "id": "Q04",
+      "category": "kb_retrieval",
+      "description": "gRPC keepalive postmortem lookup (POSTMORTEM-2026-09-29)",
+      "mode": "context_search",
+      "query": "gRPC GOAWAY ENHANCE_YOUR_CALM keepalive MinTime client Time 120s",
+      "filters": null,
+      "latency_ms": 174.24,
+      "returned_items": 7,
+      "sources_breakdown": {
+        "promoted_collective_memory": 0,
+        "taught_gap_memory": 1,
+        "knowledge_base": 3,
+        "memory": 3,
+        "conversation": 0
+      },
+      "baseline_tokens_cl100k": 28630,
+      "engineered_tokens_cl100k": 849,
+      "tokens_saved": 27781,
+      "savings_pct": 97.03,
+      "recall_hit": true,
+      "matched_terms": "3/3",
+      "precision_at_k": 0.4286,
+      "stage_a_memory_reused": null,
+      "filter_purity_100pct": null,
+      "gap_correctly_flagged": null,
+      "top_hit_preview": {
+        "source": "knowledge_base",
+        "score": 0.9993367256939629,
+        "snippet": "Document: POSTMORTEM-2026-09-29-fraud-grpc-keepalive\nSection: Postmortem: 2026-09-29 Fraud Scorer gRPC GOAWAY ENHANCE_YOUR_CALM (SEV-2) > Su"
+      }
+    },
+    {
+      "id": "Q05",
+      "category": "shared_memory_transfer",
+      "description": "Fresh EU agent resolves Go pgx SQLSTATE 26000 via Stage A Collective Memory",
+      "mode": "context_search",
+      "query": "SQLSTATE 26000 prepared statement stmtcache does not exist PgBouncer transaction mode Go pgx",
+      "filters": null,
+      "latency_ms": 275.77,
+      "returned_items": 10,
+      "sources_breakdown": {
+        "promoted_collective_memory": 1,
+        "taught_gap_memory": 1,
+        "knowledge_base": 2,
+        "memory": 3,
+        "conversation": 3
+      },
+      "baseline_tokens_cl100k": 28630,
+      "engineered_tokens_cl100k": 1412,
+      "tokens_saved": 27218,
+      "savings_pct": 95.07,
+      "recall_hit": true,
+      "matched_terms": "3/3",
+      "precision_at_k": 0.8,
+      "stage_a_memory_reused": true,
+      "filter_purity_100pct": null,
+      "gap_correctly_flagged": null,
+      "top_hit_preview": {
+        "source": "promoted_collective_memory",
+        "score": 0.999858680444395,
+        "snippet": "VERIFIED ROOT CAUSE [INC-2026-4091 | SQLSTATE 26000 | PgBouncer transaction pool]: Switching PgBouncer pool_mode from session to transaction"
+      }
+    },
+    {
+      "id": "Q06",
+      "category": "shared_memory_transfer",
+      "description": "Fresh APAC agent resolves Java JDBC variant via Stage A Collective Memory",
+      "mode": "context_search",
+      "query": "Java JDBC Hikari prepared statement lrupsc missing after switching PgBouncer pool_mode to transaction",
+      "filters": null,
+      "latency_ms": 239.79,
+      "returned_items": 11,
+      "sources_breakdown": {
+        "promoted_collective_memory": 1,
+        "taught_gap_memory": 1,
+        "knowledge_base": 3,
+        "memory": 3,
+        "conversation": 3
+      },
+      "baseline_tokens_cl100k": 28630,
+      "engineered_tokens_cl100k": 1648,
+      "tokens_saved": 26982,
+      "savings_pct": 94.24,
+      "recall_hit": true,
+      "matched_terms": "3/3",
+      "precision_at_k": 1,
+      "stage_a_memory_reused": true,
+      "filter_purity_100pct": null,
+      "gap_correctly_flagged": null,
+      "top_hit_preview": {
+        "source": "promoted_collective_memory",
+        "score": 0.9993577957562617,
+        "snippet": "VERIFIED ROOT CAUSE [INC-2026-4091 | SQLSTATE 26000 | PgBouncer transaction pool]: Switching PgBouncer pool_mode from session to transaction"
+      }
+    },
+    {
+      "id": "Q07",
+      "category": "shared_memory_transfer",
+      "description": "Pre-deploy review agent catches unsafe PgBouncer+Envoy change via shared guardrail",
+      "mode": "context_search",
+      "query": "pre-deploy guardrail changing pgbouncer pool_mode to transaction with Envoy retry_on 5xx",
+      "filters": null,
+      "latency_ms": 174.19,
+      "returned_items": 15,
+      "sources_breakdown": {
+        "promoted_collective_memory": 1,
+        "taught_gap_memory": 1,
+        "knowledge_base": 8,
+        "memory": 3,
+        "conversation": 2
+      },
+      "baseline_tokens_cl100k": 28630,
+      "engineered_tokens_cl100k": 2698,
+      "tokens_saved": 25932,
+      "savings_pct": 90.58,
+      "recall_hit": true,
+      "matched_terms": "3/3",
+      "precision_at_k": 0.9333,
+      "stage_a_memory_reused": true,
+      "filter_purity_100pct": null,
+      "gap_correctly_flagged": null,
+      "top_hit_preview": {
+        "source": "promoted_collective_memory",
+        "score": 0.9942701012168753,
+        "snippet": "VERIFIED ROOT CAUSE [INC-2026-4091 | SQLSTATE 26000 | PgBouncer transaction pool]: Switching PgBouncer pool_mode from session to transaction"
+      }
+    },
+    {
+      "id": "Q08",
+      "category": "metadata_filtered_recall",
+      "description": "Pre-vector metadata filter: verified=true & failure_class=ysql_prepared_stmt_tx_pool",
+      "mode": "memory_search",
+      "query": "PgBouncer transaction pool SQLSTATE 26000 guardrail",
+      "filters": {
+        "failure_class": "ysql_prepared_stmt_tx_pool",
+        "verified": true
+      },
+      "latency_ms": 10.18,
+      "returned_items": 2,
+      "sources_breakdown": {
+        "promoted_collective_memory": 0,
+        "taught_gap_memory": 0,
+        "knowledge_base": 0,
+        "memory": 2,
+        "conversation": 0
+      },
+      "baseline_tokens_cl100k": 28630,
+      "engineered_tokens_cl100k": 176,
+      "tokens_saved": 28454,
+      "savings_pct": 99.39,
+      "recall_hit": true,
+      "matched_terms": "2/2",
+      "precision_at_k": 0.5,
+      "stage_a_memory_reused": null,
+      "filter_purity_100pct": true,
+      "gap_correctly_flagged": null,
+      "top_hit_preview": {
+        "source": "memory",
+        "score": 0.48115986585617065,
+        "snippet": "CROSS-SERVICE CONFIRMATION [INC-2026-4108 | billing-settlement | eu-west-1]: Reused INC-2026-4091 Collective Memory on Go pgx/v5 + Istio var"
+      }
+    },
+    {
+      "id": "Q09",
+      "category": "metadata_filtered_recall",
+      "description": "Pre-vector metadata filter: service=billing-settlement & stage=stage_b",
+      "mode": "memory_search",
+      "query": "billing-settlement eu-west-1 Go pgx resolution MTTR",
+      "filters": {
+        "service": "billing-settlement",
+        "stage": "stage_b"
+      },
+      "latency_ms": 7.26,
+      "returned_items": 1,
+      "sources_breakdown": {
+        "promoted_collective_memory": 0,
+        "taught_gap_memory": 0,
+        "knowledge_base": 0,
+        "memory": 1,
+        "conversation": 0
+      },
+      "baseline_tokens_cl100k": 28630,
+      "engineered_tokens_cl100k": 107,
+      "tokens_saved": 28523,
+      "savings_pct": 99.63,
+      "recall_hit": true,
+      "matched_terms": "3/3",
+      "precision_at_k": 1,
+      "stage_a_memory_reused": null,
+      "filter_purity_100pct": true,
+      "gap_correctly_flagged": null,
+      "top_hit_preview": {
+        "source": "memory",
+        "score": 0.7168049398050863,
+        "snippet": "CROSS-SERVICE CONFIRMATION [INC-2026-4108 | billing-settlement | eu-west-1]: Reused INC-2026-4091 Collective Memory on Go pgx/v5 + Istio var"
+      }
+    },
+    {
+      "id": "Q10",
+      "category": "metadata_filtered_recall",
+      "description": "Pre-vector metadata filter: service=checkout-ledger & stage=stage_a",
+      "mode": "memory_search",
+      "query": "checkout-ledger us-east-1 deploy-8841 cold start triage",
+      "filters": {
+        "service": "checkout-ledger",
+        "stage": "stage_a"
+      },
+      "latency_ms": 6.18,
+      "returned_items": 1,
+      "sources_breakdown": {
+        "promoted_collective_memory": 0,
+        "taught_gap_memory": 0,
+        "knowledge_base": 0,
+        "memory": 1,
+        "conversation": 0
+      },
+      "baseline_tokens_cl100k": 28630,
+      "engineered_tokens_cl100k": 80,
+      "tokens_saved": 28550,
+      "savings_pct": 99.72,
+      "recall_hit": true,
+      "matched_terms": "3/3",
+      "precision_at_k": 1,
+      "stage_a_memory_reused": null,
+      "filter_purity_100pct": true,
+      "gap_correctly_flagged": null,
+      "top_hit_preview": {
+        "source": "memory",
+        "score": 0.8345744876287648,
+        "snippet": "[INC-2026-4091] Cold-start triage on checkout-ledger (us-east-1): deploy-8841 switched pgbouncer.pool_mode session->transaction and envoy.re"
+      }
+    },
+    {
+      "id": "Q11",
+      "category": "gap_detection",
+      "description": "Unindexed technology (ClickHouse) correctly triggers low/empty recall instead of noise stuffing",
+      "mode": "memory_search",
+      "query": "ClickHouse MergeTree ZooKeeper quorum split-brain recovery procedure",
+      "filters": null,
+      "latency_ms": 7.03,
+      "returned_items": 0,
+      "sources_breakdown": {
+        "promoted_collective_memory": 0,
+        "taught_gap_memory": 0,
+        "knowledge_base": 0,
+        "memory": 0,
+        "conversation": 0
+      },
+      "baseline_tokens_cl100k": 28630,
+      "engineered_tokens_cl100k": 0,
+      "tokens_saved": 28630,
+      "savings_pct": 100,
+      "recall_hit": true,
+      "matched_terms": "0/0",
+      "precision_at_k": 1,
+      "stage_a_memory_reused": null,
+      "filter_purity_100pct": null,
+      "gap_correctly_flagged": true,
+      "top_hit_preview": null
+    },
+    {
+      "id": "Q12",
+      "category": "gap_detection",
+      "description": "Unindexed system (SAP HANA) correctly detected as a Knowledge Gap",
+      "mode": "memory_search",
+      "query": "SAP HANA HDBSQL memory allocator NUMA pinning failover playbook",
+      "filters": null,
+      "latency_ms": 8.01,
+      "returned_items": 4,
+      "sources_breakdown": {
+        "promoted_collective_memory": 0,
+        "taught_gap_memory": 0,
+        "knowledge_base": 0,
+        "memory": 4,
+        "conversation": 0
+      },
+      "baseline_tokens_cl100k": 28630,
+      "engineered_tokens_cl100k": 426,
+      "tokens_saved": 28204,
+      "savings_pct": 98.51,
+      "recall_hit": true,
+      "matched_terms": "0/0",
+      "precision_at_k": 1,
+      "stage_a_memory_reused": null,
+      "filter_purity_100pct": null,
+      "gap_correctly_flagged": true,
+      "top_hit_preview": {
+        "source": "memory",
+        "score": 0.31294548511505127,
+        "snippet": "Verified Fix (INC-2026-4091): SQLSTATE 26000 (\"prepared statement lrupsc/stmtcache does not exist\") under PgBouncer transaction pooling happ"
+      }
+    }
+  ]
+}

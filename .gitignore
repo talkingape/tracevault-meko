@@ -1,0 +1,7 @@
+.bin/
+.meko-data/
+.pg-data/
+node_modules/
+*.log
+.env
+.env.*

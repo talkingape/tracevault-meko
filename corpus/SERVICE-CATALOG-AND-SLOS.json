@@ -1,0 +1,161 @@
+{
+  "schema_version": "2.4",
+  "updated_at": "2026-12-15T00:00:00Z",
+  "organization": "Acme Commerce Infrastructure",
+  "services": [
+    {
+      "service_id": "checkout-ledger",
+      "tier": "tier-0",
+      "language": "Java 21 (Spring Boot + PostgreSQL JDBC 42.7)",
+      "owner_team": "payments-core",
+      "region": "us-east-1",
+      "db_cluster": "yb-prod-us-east-01",
+      "ingress_proxy": "envoy-1.31",
+      "slo": {
+        "availability_pct": 99.99,
+        "p99_latency_ms": 120,
+        "max_error_rate_pct": 0.1
+      },
+      "dependencies": [
+        "yb-prod-us-east-01",
+        "pgbouncer-us-east",
+        "fraud-scorer",
+        "inventory-allocator"
+      ],
+      "runbooks": [
+        "RUNBOOK-012",
+        "RUNBOOK-019"
+      ],
+      "jdbc_defaults": {
+        "prepareThreshold": 5,
+        "preferQueryMode": "extended",
+        "socketTimeoutSec": 15
+      }
+    },
+    {
+      "service_id": "billing-settlement",
+      "tier": "tier-0",
+      "language": "Go 1.24 (pgx/v5)",
+      "owner_team": "revenue-infra",
+      "region": "eu-west-1",
+      "db_cluster": "yb-prod-eu-west-02",
+      "ingress_proxy": "istio-envoy-1.31",
+      "slo": {
+        "availability_pct": 99.95,
+        "p99_latency_ms": 150,
+        "max_error_rate_pct": 0.15
+      },
+      "dependencies": [
+        "yb-prod-eu-west-02",
+        "pgbouncer-eu-west",
+        "kafka-eu-settlement"
+      ],
+      "runbooks": [
+        "RUNBOOK-012",
+        "RUNBOOK-019",
+        "RUNBOOK-024"
+      ],
+      "pgx_defaults": {
+        "default_query_exec_mode": "cache_statement",
+        "statement_cache_capacity": 512
+      }
+    },
+    {
+      "service_id": "inventory-allocator",
+      "tier": "tier-1",
+      "language": "Go 1.24 (pgx/v5 + Redis)",
+      "owner_team": "fulfillment",
+      "region": "us-east-1",
+      "db_cluster": "yb-prod-us-east-01",
+      "ingress_proxy": "envoy-1.31",
+      "slo": {
+        "availability_pct": 99.95,
+        "p99_latency_ms": 95,
+        "max_error_rate_pct": 0.2
+      },
+      "dependencies": [
+        "yb-prod-us-east-01",
+        "redis-catalog-us-east"
+      ],
+      "runbooks": [
+        "RUNBOOK-012",
+        "RUNBOOK-031"
+      ]
+    },
+    {
+      "service_id": "fraud-scorer",
+      "tier": "tier-1",
+      "language": "Python 3.12 + Go gRPC sidecar",
+      "owner_team": "risk-ml",
+      "region": "us-west-2",
+      "db_cluster": "yb-prod-us-west-03",
+      "ingress_proxy": "envoy-1.31",
+      "slo": {
+        "availability_pct": 99.9,
+        "p99_latency_ms": 80,
+        "max_error_rate_pct": 0.25
+      },
+      "dependencies": [
+        "yb-prod-us-west-03",
+        "feature-store-redis"
+      ],
+      "runbooks": [
+        "RUNBOOK-044",
+        "RUNBOOK-031"
+      ]
+    },
+    {
+      "service_id": "order-events",
+      "tier": "tier-1",
+      "language": "Java 21 (Kafka Streams)",
+      "owner_team": "event-platform",
+      "region": "us-east-1",
+      "db_cluster": "none",
+      "ingress_proxy": "envoy-1.31",
+      "slo": {
+        "availability_pct": 99.9,
+        "p99_latency_ms": 250,
+        "max_error_rate_pct": 0.2
+      },
+      "dependencies": [
+        "kafka-prod-us-east"
+      ],
+      "runbooks": [
+        "RUNBOOK-024"
+      ]
+    },
+    {
+      "service_id": "catalog-cache",
+      "tier": "tier-2",
+      "language": "Rust (Tokio + Redis Cluster)",
+      "owner_team": "edge-platform",
+      "region": "global",
+      "db_cluster": "yb-prod-us-east-01",
+      "ingress_proxy": "envoy-1.31",
+      "slo": {
+        "availability_pct": 99.95,
+        "p99_latency_ms": 25,
+        "max_error_rate_pct": 0.1
+      },
+      "dependencies": [
+        "redis-catalog-global"
+      ],
+      "runbooks": [
+        "RUNBOOK-031",
+        "RUNBOOK-037"
+      ]
+    }
+  ],
+  "escalation_matrix": {
+    "SEV-1": {
+      "page_within_sec": 60,
+      "incident_commander_required": true,
+      "postmortem_sla_hours": 48
+    },
+    "SEV-2": {
+      "page_within_sec": 300,
+      "incident_commander_required": false,
+      "postmortem_sla_hours": 120
+    }
+  }
+}

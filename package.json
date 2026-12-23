@@ -1,0 +1,19 @@
+{
+  "name": "tracevault-meko",
+  "version": "1.0.0",
+  "description": "TraceVault: Multi-Agent Incident Memory, 2-Minute Auditable Decision Tracing & Context Efficiency Engine on YugabyteDB Meko + Postgres",
+  "type": "module",
+  "scripts": {
+    "meko:start": "node scripts/meko-env.mjs start",
+    "meko:stop": "node scripts/meko-env.mjs stop",
+    "meko:status": "node scripts/meko-env.mjs status",
+    "demo": "node src/run-demo.mjs",
+    "benchmark": "node src/run-benchmark.mjs",
+    "serve": "node src/server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "gpt-tokenizer": "^2.8.1",
+    "pg": "^8.13.1"
+  }
+}

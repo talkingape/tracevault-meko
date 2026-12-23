@@ -1,0 +1,232 @@
+{
+  "generated_at": "2026-12-23T01:56:42.924Z",
+  "document_count": 32,
+  "total_tokens_cl100k": 28952,
+  "total_bytes": 123311,
+  "documents": [
+    {
+      "filename": "ADR-001-yugabytedb-ysql-topology.md",
+      "path": "corpus/ADR-001-yugabytedb-ysql-topology.md",
+      "datapack": "both",
+      "tokens": 1030,
+      "bytes": 4543
+    },
+    {
+      "filename": "ADR-004-envoy-mesh-retry-budget.md",
+      "path": "corpus/ADR-004-envoy-mesh-retry-budget.md",
+      "datapack": "both",
+      "tokens": 757,
+      "bytes": 3193
+    },
+    {
+      "filename": "ADR-007-ledger-idempotency-keys.md",
+      "path": "corpus/ADR-007-ledger-idempotency-keys.md",
+      "datapack": "arch",
+      "tokens": 406,
+      "bytes": 2004
+    },
+    {
+      "filename": "ADR-011-kafka-consumer-rebalance.md",
+      "path": "corpus/ADR-011-kafka-consumer-rebalance.md",
+      "datapack": "arch",
+      "tokens": 238,
+      "bytes": 1181
+    },
+    {
+      "filename": "ADR-015-redis-cluster-stampede.md",
+      "path": "corpus/ADR-015-redis-cluster-stampede.md",
+      "datapack": "arch",
+      "tokens": 178,
+      "bytes": 716
+    },
+    {
+      "filename": "ADR-019-zero-trust-mtls-rotation.md",
+      "path": "corpus/ADR-019-zero-trust-mtls-rotation.md",
+      "datapack": "arch",
+      "tokens": 157,
+      "bytes": 720
+    },
+    {
+      "filename": "RUNBOOK-012-ysql-connection-exhaustion.md",
+      "path": "corpus/RUNBOOK-012-ysql-connection-exhaustion.md",
+      "datapack": "primary",
+      "tokens": 611,
+      "bytes": 2445
+    },
+    {
+      "filename": "RUNBOOK-019-envoy-503-retry-storm.md",
+      "path": "corpus/RUNBOOK-019-envoy-503-retry-storm.md",
+      "datapack": "primary",
+      "tokens": 425,
+      "bytes": 1644
+    },
+    {
+      "filename": "RUNBOOK-024-kafka-dead-letter-replay.md",
+      "path": "corpus/RUNBOOK-024-kafka-dead-letter-replay.md",
+      "datapack": "primary",
+      "tokens": 227,
+      "bytes": 903
+    },
+    {
+      "filename": "RUNBOOK-031-redis-eviction-spike.md",
+      "path": "corpus/RUNBOOK-031-redis-eviction-spike.md",
+      "datapack": "primary",
+      "tokens": 212,
+      "bytes": 831
+    },
+    {
+      "filename": "RUNBOOK-037-k8s-coredns-conntrack.md",
+      "path": "corpus/RUNBOOK-037-k8s-coredns-conntrack.md",
+      "datapack": "primary",
+      "tokens": 209,
+      "bytes": 796
+    },
+    {
+      "filename": "RUNBOOK-044-grpc-deadline-propagation.md",
+      "path": "corpus/RUNBOOK-044-grpc-deadline-propagation.md",
+      "datapack": "primary",
+      "tokens": 160,
+      "bytes": 704
+    },
+    {
+      "filename": "POSTMORTEM-2026-08-14-inventory-lock-contention.md",
+      "path": "corpus/POSTMORTEM-2026-08-14-inventory-lock-contention.md",
+      "datapack": "primary",
+      "tokens": 289,
+      "bytes": 1158
+    },
+    {
+      "filename": "POSTMORTEM-2026-09-29-fraud-grpc-keepalive.md",
+      "path": "corpus/POSTMORTEM-2026-09-29-fraud-grpc-keepalive.md",
+      "datapack": "primary",
+      "tokens": 220,
+      "bytes": 725
+    },
+    {
+      "filename": "POSTMORTEM-2026-10-18-checkout-tls-handshake.md",
+      "path": "corpus/POSTMORTEM-2026-10-18-checkout-tls-handshake.md",
+      "datapack": "primary",
+      "tokens": 163,
+      "bytes": 611
+    },
+    {
+      "filename": "POSTMORTEM-2026-11-05-billing-clock-skew.md",
+      "path": "corpus/POSTMORTEM-2026-11-05-billing-clock-skew.md",
+      "datapack": "primary",
+      "tokens": 209,
+      "bytes": 751
+    },
+    {
+      "filename": "SERVICE-CATALOG-AND-SLOS.json",
+      "path": "corpus/SERVICE-CATALOG-AND-SLOS.json",
+      "datapack": "both",
+      "tokens": 1242,
+      "bytes": 4051
+    },
+    {
+      "filename": "COMPLIANCE-AUDIT-POLICY.md",
+      "path": "corpus/COMPLIANCE-AUDIT-POLICY.md",
+      "datapack": "both",
+      "tokens": 423,
+      "bytes": 1935
+    },
+    {
+      "filename": "OPS-ARCHIVE-2026-Q1-capacity-review.md",
+      "path": "corpus/OPS-ARCHIVE-2026-Q1-capacity-review.md",
+      "datapack": "primary",
+      "tokens": 847,
+      "bytes": 4070
+    },
+    {
+      "filename": "OPS-ARCHIVE-2026-Q2-mesh-upgrade.md",
+      "path": "corpus/OPS-ARCHIVE-2026-Q2-mesh-upgrade.md",
+      "datapack": "primary",
+      "tokens": 670,
+      "bytes": 3226
+    },
+    {
+      "filename": "OPS-ARCHIVE-2026-Q3-payments-compliance.md",
+      "path": "corpus/OPS-ARCHIVE-2026-Q3-payments-compliance.md",
+      "datapack": "primary",
+      "tokens": 646,
+      "bytes": 3228
+    },
+    {
+      "filename": "RUNBOOK-051-jvm-gc-pause-triage.md",
+      "path": "corpus/RUNBOOK-051-jvm-gc-pause-triage.md",
+      "datapack": "primary",
+      "tokens": 647,
+      "bytes": 3103
+    },
+    {
+      "filename": "RUNBOOK-058-go-goroutine-leak-pprof.md",
+      "path": "corpus/RUNBOOK-058-go-goroutine-leak-pprof.md",
+      "datapack": "primary",
+      "tokens": 651,
+      "bytes": 3120
+    },
+    {
+      "filename": "RUNBOOK-063-k8s-hpa-thrashing.md",
+      "path": "corpus/RUNBOOK-063-k8s-hpa-thrashing.md",
+      "datapack": "primary",
+      "tokens": 479,
+      "bytes": 2369
+    },
+    {
+      "filename": "ALERT-CATALOG-YSQL-AND-STORAGE.md",
+      "path": "corpus/ALERT-CATALOG-YSQL-AND-STORAGE.md",
+      "datapack": "primary",
+      "tokens": 2007,
+      "bytes": 8795
+    },
+    {
+      "filename": "ALERT-CATALOG-MESH-AND-COMPUTE.md",
+      "path": "corpus/ALERT-CATALOG-MESH-AND-COMPUTE.md",
+      "datapack": "primary",
+      "tokens": 2005,
+      "bytes": 8857
+    },
+    {
+      "filename": "ALERT-CATALOG-STREAMING-AND-CACHE.md",
+      "path": "corpus/ALERT-CATALOG-STREAMING-AND-CACHE.md",
+      "datapack": "primary",
+      "tokens": 1492,
+      "bytes": 6590
+    },
+    {
+      "filename": "CHANGE-DIGEST-2026-09-us-east-1.md",
+      "path": "corpus/CHANGE-DIGEST-2026-09-us-east-1.md",
+      "datapack": "primary",
+      "tokens": 2482,
+      "bytes": 10228
+    },
+    {
+      "filename": "CHANGE-DIGEST-2026-10-eu-west-1.md",
+      "path": "corpus/CHANGE-DIGEST-2026-10-eu-west-1.md",
+      "datapack": "primary",
+      "tokens": 2490,
+      "bytes": 10228
+    },
+    {
+      "filename": "CHANGE-DIGEST-2026-11-us-west-2.md",
+      "path": "corpus/CHANGE-DIGEST-2026-11-us-west-2.md",
+      "datapack": "primary",
+      "tokens": 2482,
+      "bytes": 10228
+    },
+    {
+      "filename": "CHANGE-DIGEST-2026-11-us-east-1.md",
+      "path": "corpus/CHANGE-DIGEST-2026-11-us-east-1.md",
+      "datapack": "primary",
+      "tokens": 2482,
+      "bytes": 10228
+    },
+    {
+      "filename": "CHANGE-DIGEST-2026-12-pre-peak-readiness.md",
+      "path": "corpus/CHANGE-DIGEST-2026-12-pre-peak-readiness.md",
+      "datapack": "primary",
+      "tokens": 2416,
+      "bytes": 10130
+    }
+  ]
+}
