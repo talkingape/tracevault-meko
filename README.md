@@ -4,7 +4,7 @@
 >
 > - **Live Interactive Console (GitHub Pages)**: https://talkingape.github.io/tracevault-meko/
 > - **Repository & Release v0.1.0**: https://github.com/talkingape/tracevault-meko
-> - **Demo Video (1080p Walkthrough)**: _To be linked upon YouTube upload (`tracevault-meko-demo.mp4` synthesized and verified)_
+> - **Demo Video (1080p Walkthrough, 3m30s)**: https://youtu.be/_GxlE1jrGLs
 
 **TraceVault** solves the four hardest production failures of multi-agent SRE/engineering systems:
 1. **Context Silos & Repeated Discovery** → **Never Solve It Twice**: One agent's verified root-cause learning is promoted into **Meko Collective Memory** + **SHA-256 Artifacts** so completely independent agents in other regions/services resolve variant incidents on Search #1.

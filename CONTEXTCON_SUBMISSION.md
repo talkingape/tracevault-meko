@@ -10,7 +10,7 @@
 - **Live Interactive Web Console (GitHub Pages)**: https://talkingape.github.io/tracevault-meko/
 - **GitHub Repository**: https://github.com/talkingape/tracevault-meko
 - **Release Tag**: https://github.com/talkingape/tracevault-meko/releases/tag/v0.1.0
-- **Demo Video (YouTube, 1080p)**: `[PASTE YOUTUBE URL HERE]`
+- **Demo Video (YouTube, 1080p, 3m30s)**: https://youtu.be/_GxlE1jrGLs
 
 ---
 
